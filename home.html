@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEXA MINERS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#07101e,#101c32);color:white;font-family:tahoma,Arial;text-align:center}
+header{padding:25px;background:#111d30;border-bottom:2px solid #d6a53c}
+h1{color:#f5c451;font-size:32px}
+main{padding:20px}
+.card{max-width:430px;margin:20px auto;padding:25px;background:#17263d;border:1px solid #b68b32;border-radius:18px}
+.coins{font-size:35px;color:#ffd05a;margin:20px}
+button{background:linear-gradient(90deg,#d49a27,#ffdc75);border:0;padding:15px 35px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
+.info{display:flex;justify-content:space-around;gap:10px;margin-top:20px}
+.info div{background:#223652;padding:15px;border-radius:12px;flex:1}
+footer{padding:25px;color:#aab8ca}
+</style>
+</head>
+<body>
+<header>
+<h1>⛏️ VEXA MINERS</h1>
+<p>به دنیای استخراج مجازی خوش آمدید</p>
+</header>
+<main>
+<div class="card">
+<h2>موجودی شما</h2>
+<div class="coins" id="coins">0 VEXA</div>
+<button onclick="mine()">⛏️ استخراج</button>
+<div class="info">
+<div>سطح<h3 id="level">1</h3></div>
+<div>استخراج امروز<h3 id="today">0</h3></div>
+</div>
+</div>
+<div class="card">
+<h3>🚀 به VEXA خوش آمدید</h3>
+<p>با هر بار لمس دکمه استخراج، امتیاز مجازی دریافت کنید.</p>
+<p>امتیازها فعلاً فقط داخل همین بازی هستند و ارزش پولی یا قابلیت برداشت ندارند.</p>
+</div>
+</main>
+<footer>VEXA MINERS © 2026</footer>
+<script>
+let coins=Number(localStorage.getItem("vexa_coins")||0);
+let today=Number(localStorage.getItem("vexa_today")||0);
+function update(){
+ document.getElementById("coins").textContent=coins+" VEXA";
+ document.getElementById("today").textContent=today;
+ document.getElementById("level").textContent=Math.floor(coins/100)+1;
+}
+function mine(){
+ coins++;
+ today++;
+ localStorage.setItem("vexa_coins",coins);
+ localStorage.setItem("vexa_today",today);
+ update();
+}
+update();
+</script>
+</body>
+</html>
