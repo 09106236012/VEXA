@@ -1,68 +1,148 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VEXA MINERS</title>
 <style>
-:root{color-scheme:dark;--gold:#e8bd58;--panel:#151d31;--bg:#080d19}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1b2944,var(--bg) 65%);color:#f5f2e9;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:18px}
-main{width:min(100%,440px);text-align:center}.brand{color:var(--gold);font-size:30px;font-weight:900;letter-spacing:2px;margin:12px}
-.sub{color:#aeb8ca;margin-bottom:22px}.panel{background:var(--panel);border:1px solid #293650;border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 12px 35px #0005}
-.balance{font-size:38px;color:var(--gold);font-weight:900;margin:8px}.muted{color:#aeb8ca;font-size:13px}
-.mine{width:190px;height:190px;border-radius:50%;border:4px solid var(--gold);background:linear-gradient(145deg,#283b5b,#10182a);color:var(--gold);font-size:24px;font-weight:bold;margin:22px auto;cursor:pointer;box-shadow:0 0 30px #d8a93a33;touch-action:manipulation}
-.mine:active{transform:scale(.96)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0d1424;border-radius:14px;padding:14px}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:7px}
-.progress{height:10px;background:#303b50;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:var(--gold);transition:width .15s}
-button.reset{background:transparent;color:#9daac0;border:1px solid #43506a;border-radius:10px;padding:9px 14px;margin-top:8px}
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:tahoma;text-align:center}
+header{background:#12243a;color:#f5c451;padding:22px;font-size:25px;font-weight:bold}
+main{max-width:550px;margin:auto;padding:14px}
+.card{background:#12243a;border:1px solid #30445e;border-radius:16px;padding:17px;margin:13px 0}
+.balance{font-size:36px;color:#f5c451;margin:12px}
+button{background:#f5c451;color:#101827;border:0;border-radius:10px;padding:12px 17px;margin:5px;font-weight:bold;font-size:15px}
+.mine{width:150px;height:150px;border-radius:50%;font-size:24px}
+nav{display:flex;flex-wrap:wrap;justify-content:center}
+section[hidden]{display:none}
+.small{font-size:12px;color:#aab8ca}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #30445e}
+input{width:90%;padding:12px;border-radius:8px;border:0;margin:8px}
 </style>
 </head>
 <body>
+<header>⛏️ VEXA MINERS</header>
 <main>
- <div class="brand">⛏ VEXA MINERS</div>
- <div class="sub">بازی استخراج مجازی VEXA</div>
- <section class="panel">
-  <div class="muted">موجودی VEXA</div>
-  <div class="balance" id="balance">0</div>
-  <div class="muted">هر ۵۰ ضربه = ۱ واحد VEXA مجازی</div>
-  <button class="mine" id="mine">⛏️<br>استخراج</button>
-  <div class="stats">
-   <div class="stat"><span class="muted">مجموع ضربه‌ها</span><strong id="total">0</strong></div>
-   <div class="stat"><span class="muted">پیشرفت تا پاداش بعدی</span><strong id="progressText">0 / 50</strong></div>
-  </div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="muted" id="message">برای شروع روی دکمه استخراج بزن.</div>
- </section>
- <section class="panel">
-  <div class="muted">پاداش روزانه آزمایشی</div>
-  <div style="margin:10px">روزانه ۵ واحد VEXA مجازی</div>
-  <button class="reset" id="daily">دریافت پاداش روزانه</button>
-  <div class="muted" id="dailyMsg" style="margin-top:8px"></div>
- </section>
- <div class="muted">امتیازها فقط داخل همین مرورگر ذخیره می‌شوند و ارزش پولی یا امکان برداشت ندارند.</div>
+<div class="card">
+<div>موجودی امتیاز مجازی شما</div>
+<div class="balance" id="balance">0</div>
+<div class="small">هر ۵۰ ضربه = یک امتیاز</div>
+</div>
+<div class="card">
+<button class="mine" onclick="tap()">⛏️ استخراج</button>
+<p id="taps">۰ از ۵۰ ضربه</p>
+<p id="message">شروع استخراج</p>
+</div>
+<nav>
+<button onclick="show('home')">خانه</button>
+<button onclick="show('missions')">مأموریت‌ها</button>
+<button onclick="show('invite')">دعوت دوستان</button>
+<button onclick="show('ranking')">رتبه‌بندی</button>
+<button onclick="show('users')">آمار کاربران</button>
+<button onclick="show('profile')">پروفایل</button>
+</nav>
+<section id="home" class="card">
+<h3>خوش آمدید به معدن VEXA</h3>
+<p>استخراج کنید و امتیاز مجازی جمع کنید.</p>
+</section>
+<section id="missions" class="card" hidden>
+<h3>🎁 پاداش روزانه</h3>
+<button onclick="daily()">دریافت ۵ امتیاز</button>
+<p id="dailyMessage"></p>
+</section>
+<section id="invite" class="card" hidden>
+<h3>🔗 دعوت دوستان</h3>
+<p>لینک معرفی شما:</p>
+<input id="inviteLink" readonly>
+<button onclick="copyInvite()">کپی لینک دعوت</button>
+<p>تعداد دعوت‌های تأییدشده: <b id="myInvites">۰</b></p>
+<p class="small">ثبت دعوت واقعی نیازمند اتصال ربات است.</p>
+</section>
+<section id="ranking" class="card" hidden>
+<h3>🏆 ده نفر برتر</h3>
+<table>
+<thead><tr><th>رتبه</th><th>بازیکن</th><th>امتیاز</th></tr></thead>
+<tbody id="rankingTable"></tbody>
+</table>
+<p class="small">رتبه‌بندی فعلاً آزمایشی است.</p>
+</section>
+<section id="users" class="card" hidden>
+<h3>👥 آمار کاربران</h3>
+<p>تعداد کاربران ثبت‌شده: <b id="totalUsers">۱</b></p>
+<p>مجموع دعوت‌ها: <b id="totalInvites">۰</b></p>
+<p class="small">آمار واقعی با اتصال پایگاه داده ربات نمایش داده می‌شود.</p>
+</section>
+<section id="profile" class="card" hidden>
+<h3>👤 پروفایل</h3>
+<p>امتیاز: <b id="profileBalance">۰</b></p>
+<p>دعوت‌ها: <b id="profileInvites">۰</b></p>
+</section>
+<p class="small">VEXA MINERS - نسخه آزمایشی</p>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-let data={taps:0, balance:0, dailyDate:""};
-try{data={...data,...JSON.parse(localStorage.getItem("vexa_miner_v1")||"{}")}}catch(e){}
-function save(){localStorage.setItem("vexa_miner_v1",JSON.stringify(data));render()}
+let balance=Number(localStorage.getItem("vexa_balance")||0);
+let taps=Number(localStorage.getItem("vexa_taps")||0);
+let lastDaily=localStorage.getItem("vexa_daily")||"";
+let invites=Number(localStorage.getItem("vexa_invites")||0);
 function render(){
- $("balance").textContent=data.balance.toLocaleString("fa-IR");
- $("total").textContent=data.taps.toLocaleString("fa-IR");
- const rem=data.taps%50;
- $("progressText").textContent=rem.toLocaleString("fa-IR")+" / ۵۰";
- $("bar").style.width=(rem/50*100)+"%";
+ document.getElementById("balance").textContent=balance;
+ document.getElementById("profileBalance").textContent=balance;
+ document.getElementById("taps").textContent=taps+" از ۵۰ ضربه";
+ document.getElementById("myInvites").textContent=invites;
+ document.getElementById("profileInvites").textContent=invites;
+ document.getElementById("totalInvites").textContent=invites;
+ localStorage.setItem("vexa_balance",balance);
+ localStorage.setItem("vexa_taps",taps);
+ localStorage.setItem("vexa_invites",invites);
+ renderRanking();
 }
-$("mine").addEventListener("click",()=>{
- data.taps++;
- if(data.taps%50===0){data.balance++;$("message").textContent="تبریک! ۱ واحد VEXA مجازی گرفتی."}
- else $("message").textContent="استخراج انجام شد؛ تا پاداش بعدی "+(50-data.taps%50)+" ضربه مانده.";
- save();
-});
-$("daily").addEventListener("click",()=>{
- const today=new Date().toISOString().slice(0,10);
- if(data.dailyDate===today){$("dailyMsg").textContent="پاداش امروز را قبلاً دریافت کرده‌ای.";return}
- data.dailyDate=today;data.balance+=5;save();$("dailyMsg").textContent="۵ واحد VEXA مجازی اضافه شد.";
-});
+function tap(){
+ taps++;
+ if(taps>=50){
+  balance++;
+  taps=0;
+  document.getElementById("message").textContent="یک امتیاز مجازی گرفتی!";
+ }else{
+  document.getElementById("message").textContent="استخراج ادامه دارد";
+ }
+ render();
+}
+function daily(){
+ const today=new Date().toLocaleDateString("en-CA");
+ if(lastDaily===today){
+  document.getElementById("dailyMessage").textContent="پاداش امروز قبلاً دریافت شده";
+  return;
+ }
+ balance+=5;
+ lastDaily=today;
+ localStorage.setItem("vexa_daily",today);
+ document.getElementById("dailyMessage").textContent="۵ امتیاز مجازی دریافت شد";
+ render();
+}
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+ document.getElementById(id).hidden=false;
+}
+function renderRanking(){
+ const rows=[{name:"بازیکن من",score:balance}];
+ rows.sort((a,b)=>b.score-a.score);
+ document.getElementById("rankingTable").innerHTML=rows.map((u,i)=>
+ "<tr><td>"+(i+1)+"</td><td>"+u.name+"</td><td>"+u.score+"</td></tr>"
+ ).join("");
+}
+function copyInvite(){
+ const f=document.getElementById("inviteLink");
+ f.select();
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(f.value).then(()=>alert("کپی شد"));
+ }else{
+  document.execCommand("copy");
+  alert("کپی شد");
+ }
+}
+document.getElementById("inviteLink").value=location.origin+location.pathname+"?start=VEXA";
 render();
 </script>
 </body>
