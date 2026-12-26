@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>VEXA MINERS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#193b63,#07111f 70%);color:white;font-family:Tahoma,Arial;text-align:center}
+main{max-width:520px;margin:auto;padding:20px}
+h1{color:#f5c451;font-size:32px}
+.panel{background:#10233b;border:1px solid #34516e;border-radius:20px;padding:18px;margin:15px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{font-size:13px;color:#c5d5e8}
+.stat strong{display:block;color:#f5c451;font-size:22px;margin-top:8px}
+.mine{width:190px;height:190px;margin:20px auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe28a,#c98524);border:8px solid #95601f;font-size:85px;cursor:pointer;user-select:none;transition:.08s}
+.mine:active{transform:scale(.92)}
+button{border:0;border-radius:12px;padding:13px 15px;margin:5px;background:#edbd50;color:#172235;font-weight:bold;font-size:14px;cursor:pointer}
+.secondary{background:#294563;color:white}
+.progress{height:13px;background:#263b53;border-radius:20px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0;background:#f5c451;transition:.2s}
+small{color:#aab8ca;line-height:2}
+</style>
+</head>
+<body>
+<main>
+<h1>⛏️ VEXA MINERS</h1>
+<p>به دنیای استخراج VEXA خوش آمدی</p>
+<section class="panel stats">
+<div class="stat">امتیاز<strong id="score">0</strong></div>
+<div class="stat">مرحله<strong id="level">1 / 250</strong></div>
+<div class="stat">قدرت<strong id="power">1</strong></div>
+</section>
+<section class="panel">
+<h3 id="stage">معدن شماره ۱</h3>
+<div class="mine" id="mine" role="button" aria-label="استخراج معدن">⛏️</div>
+<p>برای استخراج روی معدن ضربه بزن</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">0 / 25</p>
+<button id="upgrade">افزایش قدرت - ۵۰ امتیاز</button>
+<button class="secondary" id="daily">جایزه روزانه</button>
+<button class="secondary" id="reset">شروع دوباره</button>
+</section>
+<section class="panel">
+<h3>درباره VEXA</h3>
+<p>۲۵۰ مرحله ماجراجویی و استخراج</p>
+<small>این نسخه آزمایشی است. امتیازها فقط داخل مرورگر ذخیره می‌شوند و ارزش پولی یا رمزارزی ندارند.</small>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data={score:0,level:1,power:1,progress:0,lastDaily:""};
+try{data={...data,...JSON.parse(localStorage.getItem("vexa_demo")||"{}")}}catch(e){}
+function save(){localStorage.setItem("vexa_demo",JSON.stringify(data));render()}
+function render(){
+$("score").textContent=data.score;
+$("level").textContent=(data.level>250?250:data.level)+" / 250";
+$("power").textContent=data.power;
+$("stage").textContent=data.level>250?"تمام مراحل تکمیل شد!":"معدن شماره "+data.level;
+let target=25+(Math.min(data.level,250)-1)*5;
+$("progressText").textContent=data.progress+" / "+target;
+$("bar").style.width=Math.min(100,data.progress/target*100)+"%";
+}
+$("mine").onclick=()=>{
+if(data.level>250)return;
+data.score+=data.power;data.progress+=data.power;
+let target=25+(data.level-1)*5;
+if(data.progress>=target){data.progress=0;if(data.level<250)data.level++;else data.level=251}
+save();
+};
+$("upgrade").onclick=()=>{
+if(data.score<50){alert("برای افزایش قدرت ۵۰ امتیاز لازم است");return}
+data.score-=50;data.power++;save();
+};
+$("daily").onclick=()=>{
+let today=new Date().toLocaleDateString();
+if(data.lastDaily===today){alert("جایزه امروز را قبلاً دریافت کرده‌ای");return}
+data.score+=100;data.lastDaily=today;save();alert("۱۰۰ امتیاز جایزه دریافت کردی!");
+};
+$("reset").onclick=()=>{
+if(confirm("تمام پیشرفت پاک شود؟")){data={score:0,level:1,power:1,progress:0,lastDaily:""};save()}
+};
+render();
+</script>
+</body>
+</html>
