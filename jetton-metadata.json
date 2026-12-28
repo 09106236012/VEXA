@@ -1,0 +1,10 @@
+{
+  "name": "VEXA",
+  "symbol": "VEXA",
+  "description": "VEXA project token metadata. TON Jetton deployment has not been verified.",
+  "decimals": 5,
+  "image": "",
+  "network": "TON",
+  "standard": "TEP-74",
+  "deployment_status": "not_deployed"
+}
